@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mein Bild</title>
+<style>
+:root {
+  --bg: #f6f5f1; --text: #6b6a66;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151514; --text: #a09f99; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
+img { display: block; max-width: 100%; max-height: 92vh; height: auto; border-radius: 12px; }
+p { text-align: center; }
+</style>
+</head>
+<body>
+<img id="pic" alt="" hidden>
+<p id="empty" hidden>Hier ist noch kein Bild.</p>
+<script>
+(function () {
+  var img = document.getElementById("pic");
+  var empty = document.getElementById("empty");
+  img.onload = function () { img.hidden = false; };
+  img.onerror = function () { empty.hidden = false; };
+  // Alle 60 Sekunden einen neuen Wert anhängen, damit ein ausgetauschtes Bild schnell erscheint
+  img.src = "bild.jpg?v=" + Math.floor(Date.now() / 60000);
+})();
+</script>
+</body>
+</html>
